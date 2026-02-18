@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Berger Hut</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans', Arial, sans-serif;
+      line-height: 1.6;
+      color: #fff;
+      background-color: #0a0f17;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: #070e16;
+      padding: 1rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.8rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: white;
+    }
+
+    #check {
+      display: none;
+    }
+
+    label[for="check"] {
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: url("hero-background1.jpg") center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-left: 5%;
+      color: white;
+    }
+
+    .hero-content h1 {
+      font-size: 4.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      background: #ff0000;
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #e60000;
+    }
+
+    /* Sections padding */
+    section {
+      padding: 6rem 5% 4rem;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 2.5rem;
+      color: #fff;
+    }
+
+    /* About */
+    .about {
+      background: #070e16;
+      display: flex;
+      gap: 4rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .about-content {
+      flex: 1 1 45%;
+      min-width: 300px;
+    }
+
+    .about-image {
+      flex: 1 1 45%;
+      min-width: 300px;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    /* Menu */
+    .menu {
+      background: #070e16;
+    }
+
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .menu-item img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .menu-item h3 {
+      margin-bottom: 0.8rem;
+    }
+
+    /* Reservations */
+    .reservations {
+      background: #1f1f1f;
+    }
+
+    .reservation-form {
+      max-width: 550px;
+      margin: 0 auto;
+      background: #333;
+      padding: 2.5rem;
+      border-radius: 10px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.9rem;
+      margin-bottom: 1.2rem;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #ff0000;
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #e60000;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: #070e16;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .testimonial {
+      text-align: center;
+    }
+
+    .testimonial img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Gallery */
+    .gallery {
+      background: #070e16;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .image-grid img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Contact */
+    .contact {
+      background: #333;
+    }
+
+    .contact-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .contact-info {
+      flex: 1 1 300px;
+    }
+
+    .info-item {
+      margin-bottom: 1.8rem;
+      font-size: 1.2rem;
+    }
+
+    .info-item i {
+      margin-right: 0.8rem;
+      font-size: 1.6rem;
+    }
+
+    .contact-form {
+      flex: 1 1 400px;
+      max-width: 500px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #070e16;
+      padding: 3rem 5%;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+    }
+
+    .footer-social a {
+      color: white;
+      font-size: 1.6rem;
+      margin: 0 0.8rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-content h1 { font-size: 3.5rem; }
+      .hero-content p  { font-size: 1.5rem; }
+
+      .about {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .about-content {
+        padding: 0 1rem;
+      }
+
+      .contact-container {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem 1.5rem;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #070e16;
+        padding: 1.5rem 0;
+      }
+
+      nav ul li {
+        margin: 1rem 0;
+        text-align: center;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      #check:checked ~ nav ul {
+        display: flex;
+      }
+
+      .hero {
+        background-position: center;
+        text-align: center;
+        padding: 0 5%;
+      }
+
+      .hero-content {
+        margin: 0 auto;
+        max-width: 90%;
+      }
+
+      .menu-items {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h2 { font-size: 2.2rem; }
+      .hero-content h1 { font-size: 2.8rem; }
+      .btn { padding: 0.8rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="iconlogo.png" alt="Berger Hut Logo">
+    </div>
+
+    <input type="checkbox" id="check">
+    <label for="check" class="hamburger"><i class="fas fa-bars"></i></label>
+
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reservations">Reservations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Welcome to Berger Hut</h1>
+      <p>Experience the Taste of Perfection</p>
+      <a href="#menu" class="btn">Explore Our Menu</a>
+    </div>
+  </section>
+
+  <section class="about dark-theme" id="about">
+    <div class="about-content">
+      <h2>About Berger Hut</h2>
+      <p>Experience the finest gourmet burgers in a cozy and rustic atmosphere. At Berger Hut, we are dedicated to delivering exceptional flavors that will tantalize your taste buds.</p>
+      <p>Our chefs meticulously craft each burger using locally sourced ingredients and unique flavor combinations. From juicy beef patties to mouthwatering vegetarian options, there's something for everyone.</p>
+      <a href="#menu" class="btn">Explore Our Menu</a>
+    </div>
+    <div class="about-image">
+      <img src="about-image.jpg" alt="About Image">
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2>Our Menu</h2>
+    <div class="menu-items">
+      <div class="menu-item">
+        <img src="burger1.jpg" alt="Classic Cheeseburger">
+        <h3>Classic Cheeseburger</h3>
+        <p>A juicy beef patty topped with melted cheese, fresh lettuce, tomato, and our special sauce. Served with a side of crispy fries.</p>
+      </div>
+      <div class="menu-item">
+        <img src="burger2.jpg" alt="Veggie Delight">
+        <h3>Veggie Delight</h3>
+        <p>A delicious veggie patty made from a blend of fresh vegetables and spices. Topped with avocado, sprouts, and tangy mayo. Served with a side of sweet potato fries.</p>
+      </div>
+      <div class="menu-item">
+        <img src="burger3.jpg" alt="Spicy BBQ Burger">
+        <h3>Spicy BBQ Burger</h3>
+        <p>A fiery burger packed with flavor! Grilled chicken breast smothered in spicy BBQ sauce, topped with jalapenos, crispy onion rings, and chipotle mayo. Served with a side of coleslaw.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reservations" id="reservations">
+    <div class="reservation-form">
+      <h2>Make a Reservation</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="date" required>
+        <input type="time" required>
+        <textarea placeholder="Additional Message" rows="5"></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <img src="customer1.jpg" alt="Customer 1">
+        <p>"The burgers at Berger Hut are simply amazing! The flavors are rich, and the ingredients are always fresh. It's my go-to place whenever I'm craving a delicious meal."</p>
+        <h4>John Doe</h4>
+      </div>
+      <div class="testimonial">
+        <img src="customer2.jpg" alt="Customer 2">
+        <p>"Berger Hut never disappoints! The quality of their burgers and the friendly service make it a top-notch dining experience. I highly recommend it to all burger lovers!"</p>
+        <h4>Jane Smith</h4>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h2>Gallery</h2>
+    <div class="image-grid">
+      <img src="gallery1.jpg" alt="Gallery 1">
+      <img src="gallery2.jpg" alt="Gallery 2">
+      <img src="gallery3.jpg" alt="Gallery 3">
+      <img src="gallery4.jpg" alt="Gallery 4">
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-container">
+      <div class="contact-info">
+        <h2>Contact Us</h2>
+        <div class="info-item"><i class="fas fa-map-marker-alt"></i> 123 Main Street, City, Country</div>
+        <div class="info-item"><i class="fas fa-phone-alt"></i> +1 234 567 890</div>
+        <div class="info-item"><i class="fas fa-envelope"></i> info@bergerhut.com</div>
+      </div>
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2023 Berger Hut. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
